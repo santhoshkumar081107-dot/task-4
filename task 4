@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T4 - REST API Integration</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body { background: #f1f5f9; color: #1e293b; }
+header { background: #4338ca; color: white; padding: 22px; text-align: center; }
+.container { max-width: 850px; margin: 25px auto; padding: 20px; }
+.card { background: white; padding: 22px; margin-bottom: 18px; border-radius: 10px; box-shadow: 0 2px 8px #00000012; }
+button { background: #4338ca; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; }
+button:hover { background: #312e81; }
+h2 { margin-bottom: 15px; color: #4338ca; }
+.task { background: #eef2ff; padding: 13px; margin: 10px 0; border-radius: 6px; }
+footer { text-align: center; padding: 20px; color: #64748b; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AI Student Productivity App (T4)</h1>
+  <p>REST API Integration with Loading & Error Handling</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>Sample API Tasks</h2>
+    <button onclick="loadAPI()">Load Sample API Tasks</button>
+    <div id="taskList" style="margin-top:15px;"></div>
+  </div>
+</div>
+
+<footer>Task T4 | Output: API-Connected Mobile App</footer>
+
+<script>
+let tasks = [];
+
+async function loadAPI() {
+  let list = document.getElementById("taskList");
+  list.innerText = "Loading API data...";
+  try {
+    let response = await fetch("https://jsonplaceholder.typicode.com/todos?_limit=5");
+    if (!response.ok) throw new Error("API request failed");
+    let data = await response.json();
+    tasks = data.map(item => ({
+      name: item.title,
+      date: new Date().toISOString().slice(0, 10),
+      completed: item.completed
+    }));
+    list.innerHTML = "";
+    tasks.forEach(task => {
+      let item = document.createElement("div");
+      item.className = "task";
+      item.innerHTML = `<strong>${task.name}</strong><p>Date: ${task.date}</p><p>${task.completed ? "Completed" : "Pending"}</p>`;
+      list.appendChild(item);
+    });
+  } catch (error) {
+    list.innerText = "API unavailable. Please check your connection and retry.";
+  }
+}
+</script>
+</body>
+</html>
